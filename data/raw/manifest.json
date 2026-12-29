@@ -1,0 +1,159 @@
+{
+  "generated_at_utc": "2026-12-27T20:15:56.767682+00:00",
+  "targets": [
+    {
+      "target_name": "BL Cam",
+      "role": "target",
+      "var_class": "SX Phe",
+      "tic_id": 392774261,
+      "ra_deg": 56.832822,
+      "dec_deg": 63.378374,
+      "Tmag": 12.6967,
+      "contratio": 0.1283594,
+      "Teff_tic": null,
+      "logg_tic": null
+    },
+    {
+      "target_name": "SX Phe",
+      "role": "comparison",
+      "var_class": "SX Phe",
+      "tic_id": 224285325,
+      "ra_deg": 356.637054,
+      "dec_deg": -41.581881,
+      "Tmag": 7.0469,
+      "contratio": 0.000397648662,
+      "Teff_tic": null,
+      "logg_tic": null
+    },
+    {
+      "target_name": "CY Aqr",
+      "role": "comparison",
+      "var_class": "SX Phe",
+      "tic_id": 422412568,
+      "ra_deg": 339.449384,
+      "dec_deg": 1.534389,
+      "Tmag": 10.7004,
+      "contratio": 0.004429205,
+      "Teff_tic": null,
+      "logg_tic": null
+    },
+    {
+      "target_name": "DY Peg",
+      "role": "comparison",
+      "var_class": "SX Phe",
+      "tic_id": 218046347,
+      "ra_deg": 347.213273,
+      "dec_deg": 17.215555,
+      "Tmag": 10.1205,
+      "contratio": 0.0120288478,
+      "Teff_tic": null,
+      "logg_tic": null
+    },
+    {
+      "target_name": "XX Cyg",
+      "role": "comparison",
+      "var_class": "SX Phe",
+      "tic_id": 233310793,
+      "ra_deg": 300.815176,
+      "dec_deg": 58.95459,
+      "Tmag": 11.6412,
+      "contratio": 0.17642048,
+      "Teff_tic": null,
+      "logg_tic": null
+    },
+    {
+      "target_name": "AI Vel",
+      "role": "comparison",
+      "var_class": "HADS / delta Sct",
+      "tic_id": 81709032,
+      "ra_deg": 123.521441,
+      "dec_deg": -44.575792,
+      "Tmag": 6.2718,
+      "contratio": 0.0280561261,
+      "Teff_tic": null,
+      "logg_tic": null
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/gaia/gaia_dr3_targets.csv",
+      "source": "ESA Gaia DR3 TAP",
+      "retrieved_at_utc": "2026-12-27T20:15:56.767682+00:00",
+      "size_bytes": 1750,
+      "sha256": "6d699d4487e0b20abc792de19454d9d5666f1b60fc2134aee5c720052eda5cfb"
+    },
+    {
+      "path": "data/raw/gaia/tic_metadata.csv",
+      "source": "MAST/TIC v8",
+      "retrieved_at_utc": "2026-12-27T20:15:56.767682+00:00",
+      "size_bytes": 554,
+      "sha256": "1da6c2073a689fc2d0e6686950be0be608f22eb2635d56f3aa8ae0893b3d9eed"
+    },
+    {
+      "path": "data/raw/tess/bl_cam_tess2019331140908-s0019-0000000392774261-0164-s_lc.fits",
+      "source": "MAST/TESS",
+      "retrieved_at_utc": "2026-12-27T20:15:56.767682+00:00",
+      "size_bytes": 1834560,
+      "sha256": "226334e3f09801c341104c32dda3f3895eb2ade2c0bf25412e119d3b2966b7c9"
+    },
+    {
+      "path": "data/raw/tess/bl_cam_tic392774261_available_products.csv",
+      "source": "MAST/TESS product inventory",
+      "retrieved_at_utc": "2026-12-27T20:15:56.767682+00:00",
+      "size_bytes": 265,
+      "sha256": "849e32aced90ed4b0c1d1e6512059730648e7b72af3e75c1514c37bd7c26b6ab"
+    },
+    {
+      "path": "data/raw/tess/cy_aqr_tess2021232031932-s0042-0000000422412568-0213-s_lc.fits",
+      "source": "MAST/TESS",
+      "retrieved_at_utc": "2026-12-27T20:15:56.767682+00:00",
+      "size_bytes": 1863360,
+      "sha256": "0da060dededb6f35ea794124a5a962e9492490d8f601270b6778aa73d9ce5c40"
+    },
+    {
+      "path": "data/raw/tess/cy_aqr_tic422412568_available_products.csv",
+      "source": "MAST/TESS product inventory",
+      "retrieved_at_utc": "2026-12-27T20:15:56.767682+00:00",
+      "size_bytes": 265,
+      "sha256": "b397e77735bad14f311d677458a9fbcbef09eccb459d305d1e5b5fd5d9be3e72"
+    },
+    {
+      "path": "data/raw/tess/sx_phe_tess2018234235059-s0002-0000000224285325-0121-s_lc.fits",
+      "source": "MAST/TESS",
+      "retrieved_at_utc": "2026-12-27T20:15:56.767682+00:00",
+      "size_bytes": 2004480,
+      "sha256": "28387e336b45df059197fa8790e65ae1de63c3b39b833cc54819dad6e83893f7"
+    },
+    {
+      "path": "data/raw/tess/sx_phe_tic224285325_available_products.csv",
+      "source": "MAST/TESS product inventory",
+      "retrieved_at_utc": "2026-12-27T20:15:56.767682+00:00",
+      "size_bytes": 480,
+      "sha256": "64938ab9a1e3c84c3924621a853688f2f959ed1d157e71f62d1d73ddf89f286c"
+    },
+    {
+      "path": "data/raw/ztf/bl_cam_ztf_gr.csv",
+      "source": "IRSA/ZTF",
+      "retrieved_at_utc": "2026-12-27T20:15:56.767682+00:00",
+      "size_bytes": 139125,
+      "sha256": "3e421461ee8af3ad149ac96679e384b9078a3ee3597d7e757222352d598b47e3"
+    }
+  ],
+  "errors": [
+    {
+      "target": "DY Peg",
+      "source": "MAST/TESS",
+      "error": "No SPOC timeseries products returned by MAST query for TIC 218046347"
+    },
+    {
+      "target": "XX Cyg",
+      "source": "MAST/TESS",
+      "error": "14 TESS observations listed, but 0 SPOC LC FITS products returned in first 3 observations for TIC 233310793"
+    },
+    {
+      "target": "AI Vel",
+      "source": "MAST/TESS",
+      "error": "Fetch stopped before AI Vel TESS download completed"
+    }
+  ]
+}
