@@ -159,14 +159,14 @@
     }
   ],
   "amplitude_comparisons": {
-    "tau_c1_A1_mmag": 140.34232617822224,
-    "tau_c1_ptp_model_mmag": 296.6898641654303,
+    "tau_c1_A1_mmag": 140.46575043717365,
+    "tau_c1_ptp_model_mmag": 300.09052941494,
     "tess_T_A1_mmag": 94.91,
     "tess_T_ptp_model_mmag": 195.36,
     "ztf_g_A1_mmag": 166.63,
     "ztf_g_ptp_model_mmag": 337.65,
-    "tau_c1_over_tess_T_A1": 1.4786885067771809,
-    "ztf_g_over_tau_c1_A1": 1.1873110880918045
+    "tau_c1_over_tess_T_A1": 1.4799889414937695,
+    "ztf_g_over_tau_c1_A1": 1.18626782316255
   },
   "times_of_maximum": [
     {
