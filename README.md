@@ -1,58 +1,58 @@
-# Photometry, Asteroseismology, and Distance Determination of the Metal-Poor SX Phoenicis Variable BL Camelopardalis
+# Aperture Photometry and Period Analysis of the SX Phoenicis Variable BL Camelopardalis
 
 ## Abstract
 
-This repository contains the observation data, analysis script, processed photometry tables, and figures for our undergraduate astrophysics study of the pulsating variable star BL Camelopardalis (`BL Cam`) observed with the Tel Aviv University (TAU) 8-inch rooftop telescope (`p3` CCD FITS frames). The Python pipeline performs constant-radius circular aperture photometry, differential comparison-star calibration (`C1`–`C3`), Lomb–Scargle periodogram analysis, multi-harmonic Fourier model selection, and maximum-light timing. Running the script reproduces the processed CSV photometry tables, summary metrics JSON, and the generated light-curve and phase-folded figures. Gaia DR3 parallax and metadata tables are also retained for Period–Luminosity calibration and literature distance comparison.
+This repository contains the calibrated observational data, Python analysis script, processed photometry tables, and figures accompanying our study of the SX Phoenicis variable star BL Camelopardalis (`BL Cam`) using archival CCD observations from the Tel Aviv University 8-inch Schmidt–Cassegrain telescope (`23 November 2016`, unfiltered `c1` configuration, SBIG STF-8300 detector). The code performs constant-radius circular aperture photometry, differential flux normalization against three comparison stars (`C1`–`C3`), weighted Lomb–Scargle periodogram analysis, multi-harmonic Fourier modeling with BIC model selection, and phase folding. Running the script reproduces the processed photometry CSV tables, summary metrics JSON, and both figures presented in the paper (Figure 1 and Figure 2). External catalog magnitudes and extinction values referenced for the conditional distance estimate (APASS DR9, Pan-STARRS1, AAVSO, and the IRSA Schlafly & Finkbeiner dust map) are documented in the paper; supplementary Gaia DR3 reference tables remain in the repository from an earlier exploratory stage and are not used by the current analysis pipeline.
 
 ## File Descriptions
 
 ### Analysis Script (`src/`)
 
 - **`src/analyze_tau_8in.py`**
-  - **Description:** Performs constant-radius circular aperture photometry, differential comparison-star calibration (`C1`–`C3`), Lomb–Scargle periodogram analysis, Fourier model selection ($K = 1\text{--}4$), and maximum-light timing on the 2016 November 23 TAU 8-inch CCD frames.
-  - **Inputs:** Pre-processed FITS frames in `data/raw/tau_8in/` (348 frames from the TAU 8-inch `p3` observation set).
-  - **Outputs:** `data/processed/bl_cam_tau_8in_photometry.csv`, `data/processed/tau_8in_sample_table.csv`, `outputs/tau_8in_metrics.json`, `outputs/figures/fig8_tau_8in_photometry.png`, and `outputs/figures/fig9_tau_8in_period_phase.png`.
+  - **Description:** Performs constant-radius circular aperture photometry (`6.5 px` aperture, `10.5–15.5 px` sky annulus), quality filtering (retaining `161` of `348` calibrated frames), differential comparison-star normalization (`C1`–`C3`, no absolute photometric zero point), weighted Lomb–Scargle periodogram analysis (`1–80 d⁻¹`, oversampling factor `q = 5`), Fourier series fitting and BIC model selection (`K = 1–4`, selecting `K = 2`), and phase folding.
+  - **Inputs:** `348` calibrated and aligned FITS frames in `data/raw/tau_8in/` (`BLCam-*.fits`).
+  - **Outputs:** `data/processed/bl_cam_tau_8in_photometry.csv`, `data/processed/tau_8in_sample_table.csv`, `outputs/tau_8in_metrics.json`, `outputs/figures/fig8_tau_8in_photometry.png` (paper **Figure 1**), and `outputs/figures/fig9_tau_8in_period_phase.png` (paper **Figure 2**).
 
 ### Raw Data (`data/raw/`)
 
 - **`data/raw/tau_8in/`**
-  - **Description:** 348 pre-processed ground-based CCD FITS frames (`BLCam-*.fits`) of BL Cam taken with the Tel Aviv University 8-inch telescope (`p3` observation folder).
-  - **Inputs:** Primary observation data (no script input required).
+  - **Description:** `348` calibrated and aligned ground-based CCD FITS frames (`BLCam-*.fits`) of BL Cam obtained with the Tel Aviv University 8-inch rooftop telescope on 23 November 2016 (`30 s` exposures, `3 × 3` binning, unfiltered `c1`).
+  - **Inputs:** Primary archival observation data (no script input required).
   - **Outputs:** Consumed by `src/analyze_tau_8in.py`.
 - **`data/raw/gaia/gaia_dr3_targets.csv` & `data/raw/gaia/tic_metadata.csv`**
-  - **Description:** Gaia DR3 astrometry/photometry (including parallaxes) and TIC v8 metadata for BL Cam and reference pulsating stars, retained for Period–Luminosity calibration and distance comparison against an independent method.
-  - **Inputs:** Archival catalog tables (ESA Gaia DR3 / MAST TIC v8).
-  - **Outputs:** Reference tables for P–L calibration and distance comparison.
+  - **Description:** Supplementary archival Gaia DR3 astrometry/photometry and TIC v8 metadata tables retained from an earlier exploratory stage (not read by `src/analyze_tau_8in.py` or used in the current paper draft).
+  - **Inputs:** Archival catalog exports (ESA Gaia DR3 / MAST TIC v8).
+  - **Outputs:** Supplementary reference only.
 
 ### Processed Data (`data/processed/`)
 
 - **`bl_cam_tau_8in_photometry.csv`**
-  - **Description:** Full differential aperture photometry light curve extracted from the TAU 8-inch CCD frames.
+  - **Description:** Full differential aperture photometry time series extracted from the TAU 8-inch CCD frames (`161` retained observations with `BJD_TDB`, raw/net fluxes, differential magnitudes, uncertainties, and airmass).
   - **Inputs:** `data/raw/tau_8in/*.fits` via `src/analyze_tau_8in.py`.
-  - **Outputs:** Used to generate Figures 8 and 9.
+  - **Outputs:** Underlying dataset for paper **Figure 1**, **Figure 2**, and Table I comparison-star signals.
 - **`tau_8in_sample_table.csv`**
-  - **Description:** Representative sample rows from the TAU 8-inch photometry table for inclusion in the paper.
+  - **Description:** Representative subset of rows from the TAU 8-inch photometry table.
   - **Inputs:** `data/raw/tau_8in/*.fits` via `src/analyze_tau_8in.py`.
   - **Outputs:** Sample table reference.
 - **`gaia_summary.csv`**
-  - **Description:** Summarized Gaia DR3 parallax and distance values for BL Cam and reference stars.
+  - **Description:** Supplementary summary of Gaia DR3 parallax and distance values retained from an earlier exploratory stage (not used in the current paper draft).
   - **Inputs:** Derived from `data/raw/gaia/gaia_dr3_targets.csv`.
-  - **Outputs:** Reference table for P–L calibration and independent distance comparison.
+  - **Outputs:** Supplementary reference only.
 
 ### Outputs (`outputs/`)
 
 - **`outputs/tau_8in_metrics.json`**
-  - **Description:** Machine-readable summary metrics from `src/analyze_tau_8in.py` (detected period, amplitudes, Fourier fit parameters, and timing checks).
+  - **Description:** Machine-readable summary metrics produced by `src/analyze_tau_8in.py` (frame retention counts, comparison-star leave-one-out RMS values, Lomb–Scargle peak, Fourier `K = 2` frequency/period/amplitudes, and residual RMS).
   - **Inputs:** Generated by `src/analyze_tau_8in.py`.
-  - **Outputs:** Quantitative summary reference.
+  - **Outputs:** Quantitative values reported in the Results section.
 - **`outputs/figures/fig8_tau_8in_photometry.png`**
-  - **Description:** Differential photometry light curve from the TAU 8-inch telescope observations.
+  - **Description:** Four-panel photometric summary: (a) reference frame with BL Cam and `C1`–`C3`, (b) uncorrected background-subtracted counts, (c) normalized differential light curve with the `K = 2` Fourier fit, and (d) comparison-star leave-one-out stability and airmass. Appears as **Figure 1** in the paper.
   - **Inputs:** Generated by `src/analyze_tau_8in.py`.
-  - **Outputs:** Photometry figure.
+  - **Outputs:** Paper **Figure 1**.
 - **`outputs/figures/fig9_tau_8in_period_phase.png`**
-  - **Description:** Lomb–Scargle periodogram and phase-folded light curve from the TAU 8-inch telescope observations.
+  - **Description:** Two-panel period-analysis figure: weighted Lomb–Scargle periodogram (`q = 5`, `1–80 d⁻¹`) and phase-folded differential light curve over two cycles with the `K = 2` Fourier model. Appears as **Figure 2** in the paper.
   - **Inputs:** Generated by `src/analyze_tau_8in.py`.
-  - **Outputs:** Periodogram and phase-folding figure.
+  - **Outputs:** Paper **Figure 2**.
 
 ## Setup and Reproduction
 
@@ -61,11 +61,13 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install numpy scipy pandas matplotlib astropy
 
-# Run TAU 8-inch CCD photometry and pulsation analysis pipeline
+# Run the TAU 8-inch CCD photometry and period-analysis pipeline
 python src/analyze_tau_8in.py
 ```
 
+Note: The analysis script reads only `data/raw/tau_8in/BLCam-*.fits`. All external catalog values used for comparison-star coordinates, apparent `V` magnitude (APASS DR9), and Galactic dust reddening (IRSA Schlafly & Finkbeiner map) are cited directly in the paper.
+
 ## Data Sources
 
-- **TAU 8-inch Telescope:** Ground-based CCD photometry frames (`data/raw/tau_8in/`, 348 FITS files).
-- **Gaia DR3 (ESA):** Astrometric parallaxes and photometry retained for P–L calibration and literature distance comparison.
+- **Tel Aviv University 8-inch Telescope:** `348` calibrated archival CCD FITS frames (`data/raw/tau_8in/`, 23 November 2016).
+- **Supplementary Archive Files:** `data/raw/gaia/` and `data/processed/gaia_summary.csv` (not required to run the pipeline).
